@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: digital-store
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/digital_store
+    username: postgres
+    password: postgres
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.xml
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,loggers
+
+logging:
+  level:
+    root: INFO
+    com.example.digitalstore: DEBUG
+    org.springframework.web: INFO
+    org.hibernate.SQL: DEBUG
